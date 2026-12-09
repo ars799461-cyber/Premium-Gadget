@@ -1,0 +1,519 @@
+<!DOCTYPE html><!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium Gadget — বাংলাদেশের ট্রাস্টেড গ্যাজেট শপ</title>
+  <style>
+    :root {
+      --bg-page: #f4f6f9;
+      --bg-card: #ffffff;
+      --ink-main: #0f172a;
+      --ink-muted: #556070;
+      --navy: #0f294a;
+      --navy-dark: #091a30;
+      --orange: #ea580c;
+      --orange-dark: #c2410c;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--ink-main);
+      line-height: 1.5;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: var(--navy);
+      color: #ffffff;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand { font-size: 18px; font-weight: 700; }
+    .brand span { color: #fb923c; }
+
+    .cart-badge {
+      background-color: var(--orange);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 60%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 32px 20px;
+      text-align: center;
+    }
+
+    .hero h1 { margin: 0 0 8px; font-size: 26px; }
+    .hero p { margin: 0 0 14px; color: #e2e8f0; font-size: 14px; }
+
+    .badges {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .info-pill {
+      background-color: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .layout {
+      max-width: 1080px;
+      margin: 24px auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 1.7fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 16px;
+    }
+
+    .product-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+
+    .product-img {
+      width: 100%;
+      height: 145px;
+      object-fit: cover;
+      background-color: #dbeafe;
+      display: block;
+    }
+
+    .product-body { padding: 14px; }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--orange-dark);
+      background-color: #ffedd5;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .product-title { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+    .product-desc { margin: 0 0 10px; font-size: 13px; color: var(--ink-muted); }
+    .price { font-size: 17px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+
+    .qty-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .qty-box {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      border: none;
+      background-color: #f1f5f9;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .qty-num { padding: 0 10px; font-size: 14px; font-weight: 600; }
+
+    .add-btn {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 9px;
+      background-color: var(--navy);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .order-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 14px;
+    }
+
+    .remove-link {
+      color: #dc2626;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 12px;
+      margin-left: 6px;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 17px;
+      font-weight: 700;
+      margin: 14px 0;
+      padding-top: 8px;
+      border-top: 2px solid var(--border);
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      margin-top: 14px;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background-color: var(--orange);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .wa-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      margin-top: 10px;
+      padding: 11px;
+      border-radius: 10px;
+      background-color: #16a34a;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .receipt {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 10px;
+      background-color: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      font-size: 13px;
+      display: none;
+      white-space: pre-line;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 16px;
+      color: var(--ink-muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="brand">PREMIUM <span>GADGET</span></div>
+    <div class="cart-badge" id="cartBadge">কার্টে আছে: ০টি পণ্য</div>
+  </nav>
+
+  <header class="hero">
+    <h1>Premium Gadget</h1>
+    <p>বাংলাদেশের ট্রাস্টেড গ্যাজেট শপ — Smart Watch | Arabic Watch | Earbuds | Accessories</p>
+    <div class="badges">
+      <span class="info-pill">100% Cash On Delivery</span>
+      <span class="info-pill">২৪ ঘণ্টা ডেলিভারি</span>
+      <span class="info-pill">Call: 01745921642</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section>
+      <h2 class="section-title">আমাদের গ্যাজেট কালেকশন</h2>
+      <div class="products-grid" id="productsGrid"></div>
+    </section>
+
+    <aside class="order-box">
+      <h2 class="section-title">আপনার অর্ডার কার্ট</h2>
+      <div id="cartItems">এখনো কোনো পণ্য যোগ করা হয়নি।</div>
+
+      <div class="total-row">
+        <span>মোট মূল্য:</span>
+        <span id="totalPrice">৳০</span>
+      </div>
+
+      <form id="orderForm">
+        <label for="custName">আপনার নাম</label>
+        <input type="text" id="custName" placeholder="নাম লিখুন" required>
+
+        <label for="custPhone">মোবাইল নম্বর</label>
+        <input type="tel" id="custPhone" placeholder="যেমন: 017XXXXXXXX" required>
+
+        <label for="custAddress">সম্পূর্ণ ঠিকানা</label>
+        <textarea id="custAddress" rows="2" placeholder="গ্রাম/রাস্তা, থানা, জেলা" required></textarea>
+
+        <button type="submit" class="checkout-btn">অর্ডার সামারি দেখুন</button>
+      </form>
+
+      <a class="wa-btn" id="whatsappOrderBtn" href="https://wa.me/8801745921642" target="_blank">
+        WhatsApp-এ অর্ডার পাঠান (01745921642)
+      </a>
+
+      <div class="receipt" id="orderReceipt"></div>
+    </aside>
+  </main>
+
+  <footer>
+    <strong>Premium Gadget</strong> | Call: 01745921642 | Created by <strong>SHAHRIAR HASAN KAMRAN</strong>
+  </footer>
+
+  <script>
+    const products = [
+      {
+        id: 1,
+        tag: "Smart Watch",
+        name: "S10 MAX Smart Watch",
+        desc: "ব্লুটুথ কলিং ও স্টাইলিশ ডিসপ্লেসহ স্মার্ট ওয়াচ।",
+        price: 1650,
+        img: "p1.jpg"
+      },
+      {
+        id: 2,
+        tag: "Arabic Watch",
+        name: "BINBOND Blue Dial Watch",
+        desc: "স্টাইলিশ ডায়াল ও আরামদায়ক স্ট্র্যাপসহ ঘড়ি।",
+        price: 1450,
+        img: "p2.jpg"
+      },
+      {
+        id: 3,
+        tag: "Neckband / Earbuds",
+        name: "MEKE NB20 Neckband",
+        desc: "ক্লিয়ার সাউন্ড ও ভালো ব্যাটারি ব্যাকআপসহ অডিও গ্যাজেট।",
+        price: 990,
+        img: "p3.jpg"
+      },
+      {
+        id: 4,
+        tag: "Speaker / Accessories",
+        name: "JBL M3 Mini Speaker",
+        desc: "পোর্টেবল স্পিকার ও প্রয়োজনীয় গ্যাজেট অ্যাক্সেসরিজ।",
+        price: 850,
+        img: "p4.jpg"
+      }
+    ];
+
+    const quantities = {};
+    products.forEach(p => quantities[p.id] = 1);
+    let cart = [];
+
+    function formatBDT(amount) {
+      return "৳" + amount.toLocaleString("en-IN");
+    }
+
+    function updateWhatsAppLink(name = "", phone = "", address = "", totalAmt = 0) {
+      const waBtn = document.getElementById("whatsappOrderBtn");
+      const itemsText = cart.length
+        ? cart.map(item => `- ${item.name} x ${item.qty} (${formatBDT(item.price * item.qty)})`).join("%0A")
+        : "- পণ্য এখনো কার্টে যোগ করা হয়নি";
+
+      let message = `আসসালামু আলাইকুম, আমি Premium Gadget থেকে অর্ডার করতে চাচ্ছি:%0A%0A${itemsText}%0Aমোট মূল্য: ${formatBDT(totalAmt)}`;
+      if (name) message += `%0Aনাম: ${encodeURIComponent(name)}`;
+      if (phone) message += `%0Aফোন: ${encodeURIComponent(phone)}`;
+      if (address) message += `%0Aঠিকানা: ${encodeURIComponent(address)}`;
+
+      waBtn.href = `https://wa.me/8801745921642?text=${message}`;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      grid.innerHTML = products.map(p => `
+        <div class="product-card">
+          <img class="product-img" src="${p.img}" alt="${p.name}">
+          <div class="product-body">
+            <span class="tag">${p.tag}</span>
+            <h3 class="product-title">${p.name}</h3>
+            <p class="product-desc">${p.desc}</p>
+            <div class="price">${formatBDT(p.price)}</div>
+            <div class="qty-row">
+              <span style="font-size:13px; color:#556070;">পরিমাণ:</span>
+              <div class="qty-box">
+                <button class="qty-btn" type="button" onclick="changeQty(${p.id}, -1)">-</button>
+                <span class="qty-num" id="qty-${p.id}">${quantities[p.id]}</span>
+                <button class="qty-btn" type="button" onclick="changeQty(${p.id}, 1)">+</button>
+              </div>
+            </div>
+            <button class="add-btn" type="button" onclick="addToCart(${p.id})">কার্টে যোগ করুন</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function changeQty(id, delta) {
+      const next = quantities[id] + delta;
+      if (next >= 1) {
+        quantities[id] = next;
+        document.getElementById("qty-" + id).textContent = next;
+      }
+    }
+
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      const qtyToAdd = quantities[id];
+      const existing = cart.find(item => item.id === id);
+
+      if (existing) {
+        existing.qty += qtyToAdd;
+      } else {
+        cart.push({ ...product, qty: qtyToAdd });
+      }
+
+      quantities[id] = 1;
+      document.getElementById("qty-" + id).textContent = 1;
+      renderCart();
+    }
+
+    function removeItem(id) {
+      cart = cart.filter(item => item.id !== id);
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById("cartItems");
+      const badge = document.getElementById("cartBadge");
+      const totalEl = document.getElementById("totalPrice");
+
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalAmt = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      badge.textContent = "কার্টে আছে: " + totalQty + "টি পণ্য";
+      totalEl.textContent = formatBDT(totalAmt);
+
+      if (cart.length === 0) {
+        container.innerHTML = "এখনো কোনো পণ্য যোগ করা হয়নি।";
+      } else {
+        container.innerHTML = cart.map(item => `
+          <div class="cart-item">
+            <div>
+              <strong>${item.name}</strong><br>
+              <span style="color:#556070;">${formatBDT(item.price)} × ${item.qty}</span>
+            </div>
+            <div>
+              <strong>${formatBDT(item.price * item.qty)}</strong>
+              <button class="remove-link" type="button" onclick="removeItem(${item.id})">বাদ দিন</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      updateWhatsAppLink("", "", "", totalAmt);
+    }
+
+    document.getElementById("orderForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const receipt = document.getElementById("orderReceipt");
+
+      if (cart.length === 0) {
+        receipt.style.display = "block";
+        receipt.style.backgroundColor = "#fef2f2";
+        receipt.style.borderColor = "#fca5a5";
+        receipt.textContent = "আগে অন্তত ১টি পণ্য কার্টে যোগ করুন!";
+        return;
+      }
+
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const address = document.getElementById("custAddress").value.trim();
+      const totalAmt = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      updateWhatsAppLink(name, phone, address, totalAmt);
+
+      const itemsSummary = cart
+        .map(item => `• ${item.name} — ${item.qty}টি (${formatBDT(item.price * item.qty)})`)
+        .join("\n");
+
+      receipt.style.display = "block";
+      receipt.style.backgroundColor = "#ecfdf5";
+      receipt.style.borderColor = "#6ee7b7";
+      receipt.textContent =
+        `অর্ডার সামারি তৈরি হয়েছে!\n` +
+        `নাম: ${name}\n` +
+        `ফোন: ${phone}\n` +
+        `ঠিকানা: ${address}\n\n` +
+        `পণ্যের তালিকা:\n${itemsSummary}\n\n` +
+        `সর্বমোট মূল্য: ${formatBDT(totalAmt)}\n` +
+        `নিচের সবুজ WhatsApp বাটনে চাপলেই পুরো তথ্যসহ অর্ডার চলে যাবে!`;
+    });
+
+    renderProducts();
+    renderCart();
+  </script>
+
+</body>
+</html>
